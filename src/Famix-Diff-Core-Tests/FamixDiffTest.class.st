@@ -62,14 +62,14 @@ FamixDiffTest >> generateModel1 [
 	| c1 c2 |
 	c1 := self class classInstaller make: [ :builder |
 		      builder
-			      name: #C1;
+			      name: #FamixDiffTestC1;
 			      package: self packageName1 ].
 	c1 compile: 'm1 ^ true'.
 	c1 compile: 'm2 | temp | temp := false. ^ temp'.
 
 	c2 := self class classInstaller make: [ :builder |
 		      builder
-			      name: #C2;
+			      name: #FamixDiffTestC2;
 			      package: self packageName2 ].
 
 	c2 compile: 'm3 ^ 1'.
@@ -82,14 +82,14 @@ FamixDiffTest >> generateModel2 [
 	| c2 c3 |
 	c2 := self class classInstaller make: [ :builder |
 		      builder
-			      name: #C2;
+			      name: #FamixDiffTestC2;
 			      package: self packageName2 ].
 	c2 compile: 'm2 | temp | temp := false. ^ temp'.
 	c2 compile: 'm3 ^ 1'.
 
 	c3 := self class classInstaller make: [ :builder |
 		      builder
-			      name: #C3;
+			      name: #FamixDiffTestC3;
 			      package: self packageName3 ].
 	c3 compile: 'm4 |temp2 | temp2 := 3. ^ temp2'.
 	c3 compile: 'm5 |temp3 | temp3 := 5. ^ temp3'
@@ -147,7 +147,7 @@ FamixDiffTest >> testAddedEntities [
 	self assert: (self changes: addition ofType: FamixStPackage) first entity name equals: self packageName3.
 
 	self assert: (self changes: addition ofType: FamixStClass ) size equals: 1.
-	self assert: (self changes: addition ofType: FamixStClass ) first entity name equals: #C3.
+	self assert: (self changes: addition ofType: FamixStClass ) first entity name equals: #FamixDiffTestC3.
 
 	self assert: (self changes: addition ofType: FamixStMethod ) size equals: 1.
 	self assert: (self changes: addition ofType: FamixStMethod ) first entity name equals: #m5.
@@ -224,7 +224,7 @@ FamixDiffTest >> testMakeChangeWith [
 
 	| entity change |
 	entity := FamixStClass new
-		          name: 'A';
+		          name: 'FamixDiffTestCa';
 		          yourself.
 	change := FamixAddChange entity: entity.
 
@@ -237,10 +237,10 @@ FamixDiffTest >> testMakeChangeWithWith [
 
 	| entityA change entityB |
 	entityA := FamixStClass new
-		           name: 'A';
+		           name: 'FamixDiffTestCa';
 		           yourself.
 	entityB := FamixStClass new
-		           name: 'B';
+		           name: 'FamixDiffTestCb';
 		           yourself.
 	change := FamixRenameChange base: entityA target: entityB.
 
@@ -286,7 +286,7 @@ FamixDiffTest >> testRemovedEntities [
 	self assert: (self changes: removals ofType: FamixStPackage) first entity name equals: self packageName1.
 
 	self assert: (self changes: removals ofType: FamixStClass) size equals: 1.
-	self assert: (self changes: removals ofType: FamixStClass) first entity name equals: #C1.
+	self assert: (self changes: removals ofType: FamixStClass) first entity name equals: #FamixDiffTestC1.
 
 	self assert: (self changes: removals ofType: FamixStMethod) size equals: 1.
 	self assert: (self changes: removals ofType: FamixStMethod) first entity name equals: #m1.
@@ -306,5 +306,5 @@ FamixDiffTest >> testWithTags [
 		baseModel: baseModel;
 		targetModel: (self createModelWith: #( #'Famix-Diff-TestResource-P1' #'Famix-Diff-TestResource-P2' )).
 
-	self shouldnt: [ self runDiff ] raise: Error
+	self runDiff
 ]
